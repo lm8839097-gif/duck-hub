@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="Play free browser games at Duck Hub. Pick a game, jump in, and play instantly.">
+    <title>DUCK HUB — Play something good</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Duck Hub home">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span>DUCK<span class="brand-light">HUB</span></span>
+        </a>
+        <div class="side-label">DISCOVER</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-category="All games"><span class="nav-icon">⌂</span> Home</button>
+          <button class="nav-item" data-category="Featured"><span class="nav-icon">✦</span> Featured</button>
+          <button class="nav-item" data-category="Recently added"><span class="nav-icon">◷</span> Recently added</button>
+        </nav>
+        <div class="side-label genre-label">CATEGORIES</div>
+        <nav class="nav-list" id="category-nav" aria-label="Game categories"></nav>
+        <div class="sidebar-note">
+          <span class="note-duck">🦆</span>
+          <strong>Good games.<br>Zero downloads.</strong>
+          <span>Pick a game and play instantly.</span>
+        </div>
+        <div class="sidebar-footer">DUCK HUB <span>•</span> MADE FOR PLAY</div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">D</span> DUCK<span class="brand-light">HUB</span></div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games">
+            <kbd>/</kbd>
+          </label>
+          <div class="topbar-right"><span class="status-dot"></span><span>ALL GAMES FREE</span></div>
+        </header>
+
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-star">✦</span> YOUR NEXT FAVORITE GAME IS HERE</div>
+            <h1 id="hero-title">PLAY SOMETHING<br><span>GOOD.</span></h1>
+            <p>Instant fun, right in your browser. No downloads.<br>Just pick a game and let the good times roll.</p>
+            <button class="primary-button" id="jump-in">Find your game <span aria-hidden="true">↘</span></button>
+            <div class="hero-meta"><span class="hero-live"></span> <b id="game-count">6</b> GAMES READY TO PLAY <i></i> ALWAYS FREE</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✳</div>
+            <div class="hero-spark spark-three">✦</div>
+            <div class="duck-hero"><span class="duck-wing"></span><span class="duck-eye"></span><span class="duck-beak"></span><span class="duck-cap">✦</span></div>
+            <div class="hero-tag tag-top">READY, PLAYER?</div><div class="hero-tag tag-bottom">LET'S PLAY <span>↗</span></div>
+          </div>
+          <div class="hero-grid" aria-hidden="true"></div>
+        </section>
+
+        <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+          <div class="section-heading">
+            <div><div class="section-kicker">THE ARCADE</div><h2 id="catalog-title">Find your kind of fun<span>.</span></h2></div>
+            <div class="catalog-tools"><span id="results-count">6 GAMES</span><button id="clear-filter" class="clear-filter" hidden>Clear filters <span>×</span></button></div>
+          </div>
+          <div class="filter-row" id="filter-row" aria-label="Filter games by category"></div>
+          <div class="game-grid" id="game-grid"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span>☹</span><h3>No games found</h3><p>Try another search or category.</p>
+            <button class="secondary-button" id="reset-search">Show all games</button>
+          </div>
+        </section>
+        <footer class="page-footer"><span class="footer-brand">DUCK<span>HUB</span></span><span>Free games. Good vibes. No downloads.</span><span>PLAY NICE <b>✦</b></span></footer>
+      </main>
+    </div>
+
+    <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-title">
+      <div class="game-frame">
+        <header class="game-bar">
+          <div class="game-bar-brand"><span class="brand-mark small-mark">D</span><span id="game-title">Game</span><span class="playing-pill"><span></span> PLAYING</span></div>
+          <div class="game-bar-actions"><span class="game-help" id="game-help"></span><button id="restart-game" class="icon-button" aria-label="Restart game" title="Restart">↻</button><button id="fullscreen-game" class="icon-button" aria-label="Enter fullscreen" title="Fullscreen">⛶</button><button id="close-game" class="icon-button close-button" aria-label="Close game" title="Close">×</button></div>
+        </header>
+        <div class="play-area" id="play-area"><canvas id="game-canvas" aria-label="Playable game area"></canvas><div class="game-overlay" id="game-overlay" hidden></div></div>
+        <div class="game-controls"><span id="game-instructions"></span><span class="score-display">SCORE <b id="game-score">0</b></span></div>
+      </div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
